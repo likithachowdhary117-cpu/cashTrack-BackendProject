@@ -1,0 +1,8 @@
+plugins {
+    id 'java'
+}
+
+dependencies {
+    implementation project(':cashtrack-common')
+    implementation project(':cashtrack-account-module')
+}

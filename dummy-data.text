@@ -1,0 +1,166 @@
+================================================================================
+CASH-TRACK ENTERPRISE gRPC TESTING DATA
+================================================================================
+
+This file contains sample JSON payloads for every endpoint in the system.
+Use these with Insomnia (Address: localhost:9090, Plaintext).
+
+--------------------------------------------------------------------------------
+1. AUTH SERVICE (com.cashtrack.api.AuthService)
+--------------------------------------------------------------------------------
+
+[Register - Admin]
+{
+  "username": "admin_test",
+  "password": "password123",
+  "roles": ["BANK_ADMIN"]
+}
+
+[Register - Customer]
+{
+  "username": "customer_test",
+  "password": "password123",
+  "roles": ["CUSTOMER"]
+}
+
+[Login]
+{
+  "username": "admin_test",
+  "password": "password123"
+}
+
+[Validate Token]
+{
+  "token": "PASTE_YOUR_JWT_HERE"
+}
+
+--------------------------------------------------------------------------------
+2. ACCOUNT SERVICE (com.cashtrack.api.AccountService)
+Requires: BANK_ADMIN
+--------------------------------------------------------------------------------
+
+[Create Account]
+{
+  "customerName": "Rishtha Singh",
+  "kycDetails": "PASSPORT_12345",
+  "initialDeposit": 5000.0
+}
+
+[Update Account Details]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE",
+  "customerName": "Rishtha Singh Updated",
+  "kycDetails": "PASSPORT_12345_REV1"
+}
+
+[Get Account Summary]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE"
+}
+
+[Link ATM Card]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE",
+  "cardNumber": "4532-1100-2200-3344"
+}
+
+--------------------------------------------------------------------------------
+3. SESSION SERVICE (com.cashtrack.api.SessionService)
+--------------------------------------------------------------------------------
+
+[Initiate Session]
+{
+  "atmId": "ATM_MUMBAI_01",
+  "cardNumber": "4532-1100-2200-3344"
+}
+
+[Validate PIN]
+{
+  "sessionId": "PASTE_SESSION_ID_HERE",
+  "pin": "1234"
+}
+
+--------------------------------------------------------------------------------
+4. TRANSACTION SERVICES (Withdrawal, Deposit, Transfer)
+--------------------------------------------------------------------------------
+
+[Initiate Withdrawal]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE",
+  "atmId": "ATM_MUMBAI_01",
+  "amount": 200.0
+}
+
+[Initiate Deposit]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE",
+  "atmId": "ATM_MUMBAI_01",
+  "amount": 1000.0
+}
+
+[Initiate Transfer]
+{
+  "sourceAccountId": "ID_A",
+  "targetAccountId": "ID_B",
+  "amount": 500.0
+}
+
+--------------------------------------------------------------------------------
+5. BALANCE SERVICE (com.cashtrack.api.BalanceService)
+--------------------------------------------------------------------------------
+
+[Get Balance]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE"
+}
+
+[Get Mini Statement]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE"
+}
+
+--------------------------------------------------------------------------------
+6. MACHINE SERVICE (com.cashtrack.api.MachineService)
+Requires: BANK_ADMIN or ATM_MACHINE
+--------------------------------------------------------------------------------
+
+[Register ATM]
+{
+  "location": "Mumbai - Marine Drive"
+}
+
+[Load Cash]
+{
+  "atmId": "ATM_ID_HERE",
+  "amount": 50000.0
+}
+
+--------------------------------------------------------------------------------
+7. FRAUD & ANALYTICS (FraudService, AnalyticsService)
+--------------------------------------------------------------------------------
+
+[Detect Fraudulent Transaction]
+{
+  "transactionId": "TXN_999"
+}
+
+[Get Transaction Analytics]
+{
+  "dateRange": "2026-01-01 to 2026-05-09"
+}
+
+--------------------------------------------------------------------------------
+8. FORECAST & NOTIFICATION
+--------------------------------------------------------------------------------
+
+[Forecast Cash Demand]
+{
+  "atmId": "ATM_ID_HERE"
+}
+
+[Send Transaction Alert]
+{
+  "accountId": "PASTE_ACCOUNT_ID_HERE",
+  "transactionDetails": "Withdrawal of 200.0 successful."
+}
+================================================================================
